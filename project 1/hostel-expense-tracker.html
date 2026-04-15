@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Hostel Expense Tracker</title>
+  <link rel="stylesheet" href="hostel-expense-tracker.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <p class="eyebrow">AI Hostel Smart Budgeting</p>
+        <h1>Hostel Expense Tracker</h1>
+        <p>Track monthly costs, split shared bills, and get smart savings tips.</p>
+      </div>
+      <div class="header-pill">Powered by simple budgeting logic</div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card dashboard-card">
+      <h2>Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <span>Total spent</span>
+          <strong id="total-spent">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Monthly budget</span>
+          <strong id="budget-value">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Budget remaining</span>
+          <strong id="budget-remaining">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Shared split share</span>
+          <strong id="shared-share">₹0</strong>
+        </div>
+      </div>
+      <div class="budget-update">
+        <label>
+          Set monthly budget
+          <input type="number" id="monthly-budget" min="0" placeholder="Enter budget" />
+        </label>
+        <button id="save-budget" class="btn">Save Budget</button>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <h2>Add Expense</h2>
+      <form id="expense-form">
+        <div class="form-row">
+          <label>Category
+            <select id="category" required>
+              <option value="mess">Mess</option>
+              <option value="snacks">Snacks</option>
+              <option value="rent">Rent</option>
+              <option value="utilities">Utilities</option>
+              <option value="travel">Travel</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label>Amount
+            <input type="number" id="amount" min="0" step="0.01" placeholder="₹0" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Date
+            <input type="date" id="date" required />
+          </label>
+          <label>Description
+            <input type="text" id="description" placeholder="Notes or item" />
+          </label>
+        </div>
+        <div class="form-row split-row">
+          <label>
+            <input type="checkbox" id="shared" /> Shared expense
+          </label>
+          <label>Roommates
+            <input type="number" id="roommates" min="1" value="2" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="card suggestion-card">
+      <h2>Smart Budgeting Suggestions</h2>
+      <div id="suggestion-list" class="suggestion-list">
+        <p>Enter expenses to see tips and predictions here.</p>
+      </div>
+    </section>
+
+    <section class="card summary-card">
+      <h2>Category Summary</h2>
+      <div class="summary-grid" id="category-summary"></div>
+    </section>
+
+    <section class="card chart-card">
+      <h2>Spending Breakdown</h2>
+      <canvas id="spend-chart" width="320" height="320"></canvas>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-header">
+        <h2>Expense Log</h2>
+        <button id="clear-data" class="btn btn-secondary">Clear All</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Shared</th>
+              <th>Share</th>
+            </tr>
+          </thead>
+          <tbody id="expense-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>AI Hostel Expense Tracker • Split costs, track budget, save smarter.</p>
+  </footer>
+
+  <script src="hostel-expense-tracker.js"></script>
+</body>
+</html>
